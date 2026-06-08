@@ -1,0 +1,280 @@
+<Window x:Class="BytewerkPdfTextPro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bytewerk PDF Text Pro"
+        Width="1180"
+        Height="760"
+        MinWidth="1020"
+        MinHeight="680"
+        Icon="Assets/BytewerkPdfTextPro.ico"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        DragEnter="Window_DragEnter"
+        Drop="Window_Drop">
+    <Grid Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="86" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="30,18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Assets/BytewerkStudioLogo.png"
+                           Width="52"
+                           Height="52"
+                           Margin="0,0,14,0"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel>
+                        <TextBlock Text="Bytewerk Studio" Foreground="{StaticResource MutedBrush}" FontSize="13" />
+                        <TextBlock Text="PDF Text Pro" FontSize="24" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <Border Margin="16,12,0,0"
+                            Background="#F1F5FF"
+                            BorderBrush="#D8E4FF"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="9,4">
+                        <TextBlock Text="Version 1.1.2" Foreground="#1E4DB7" FontSize="12" FontWeight="SemiBold" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#F7F9FC"
+                            BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="14,8"
+                            Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock x:Name="LicenseStatusText" Text="Kostenlos" FontWeight="SemiBold" />
+                            <TextBlock x:Name="QuotaText" Text="5 Gratis-PDFs heute" Foreground="{StaticResource MutedBrush}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource SecondaryButton}" Content="Lizenz aktivieren" Click="ActivateButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="350" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <Border x:Name="DropZone"
+                        BorderBrush="#C9D6EA"
+                        BorderThickness="1.5"
+                        CornerRadius="8"
+                        Background="#FBFCFF"
+                        Padding="24"
+                        MinHeight="250">
+                    <StackPanel VerticalAlignment="Center">
+                        <Grid Width="76" Height="76" Margin="0,4,0,18">
+                            <Ellipse Fill="#EEF5FF" />
+                            <Path Data="M 38 18 L 38 50 M 26 30 L 38 18 L 50 30 M 24 56 L 52 56"
+                                  Stroke="{StaticResource AccentBrush}"
+                                  StrokeThickness="3"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" />
+                        </Grid>
+                        <TextBlock Text="PDFs hier ablegen" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" />
+                        <TextBlock Text="oder Dateien manuell auswaehlen"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   TextAlignment="Center"
+                                   Margin="0,8,0,22" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="PDFs auswaehlen" Click="SelectPdfButton_Click" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,18,0,0"
+                        Background="#FFFFFF"
+                        BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="Ausgabe" FontWeight="SemiBold" FontSize="16" />
+                        <TextBlock x:Name="OutputDirectoryText"
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   Margin="0,8,0,14" />
+                        <Button Style="{StaticResource SecondaryButton}" Content="Ordner waehlen" Click="SelectOutputButton_Click" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,18,0,0"
+                        Background="#111827"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Lifetime-Lizenz" Foreground="White" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="59,00 Euro einmalig"
+                                   Foreground="#D8E4FF"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   Margin="0,8,0,4" />
+                        <TextBlock Text="Unbegrenzt PDFs auslesen, offline aktivierbar und dauerhaft nutzbar."
+                                   Foreground="#C7D2FE"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="210" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Konvertierungen" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock x:Name="JobSummaryText" Text="Noch keine PDF in der Liste" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButton}" Content="Liste leeren" Click="ClearButton_Click" Margin="0,0,10,0" />
+                        <Button x:Name="ConvertButton" Style="{StaticResource PrimaryButton}" Content="Umwandeln" Click="ConvertButton_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Background="#FFFFFF"
+                        BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                    <ListBox x:Name="JobsList"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             SelectionChanged="JobsList_SelectionChanged"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="18">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="140" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding FileName}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Status}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,10" />
+                                            <ProgressBar Value="{Binding Progress}" Maximum="100" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding ProgressLabel}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding ResultLabel}" HorizontalAlignment="Right" Foreground="{StaticResource MutedBrush}" FontSize="12" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Margin="0,16,0,0"
+                        Background="#F8FAFD"
+                        BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ResultTitleText" Text="Ergebnis" FontWeight="SemiBold" FontSize="16" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Style="{StaticResource GhostButton}" Content="Kopieren" Click="CopyButton_Click" />
+                                <Button Style="{StaticResource GhostButton}" Content="Datei zeigen" Click="OpenOutputButton_Click" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBox x:Name="ResultTextBox"
+                                 Grid.Row="1"
+                                 Margin="0,10,0,0"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 Foreground="{StaticResource InkBrush}"
+                                 FontFamily="Consolas"
+                                 FontSize="13"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 IsReadOnly="True"
+                                 VerticalScrollBarVisibility="Auto" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="ActivationOverlay"
+              Grid.RowSpan="2"
+              Visibility="Collapsed"
+              Background="#990F172A">
+            <Border Width="520"
+                    Background="#FFFFFF"
+                    BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="28"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Lifetime-Lizenz aktivieren" FontSize="24" FontWeight="SemiBold" />
+                            <TextBlock Text="Fuege deinen Bytewerk-Lizenzschluessel ein."
+                                       Foreground="{StaticResource MutedBrush}"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource GhostButton}" Content="Schliessen" Click="CloseActivationButton_Click" />
+                    </Grid>
+
+                    <TextBox x:Name="LicenseKeyTextBox"
+                             Margin="0,22,0,10"
+                             MinHeight="118"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             BorderBrush="{StaticResource LineBrush}"
+                             Padding="12"
+                             VerticalScrollBarVisibility="Auto" />
+                    <TextBlock x:Name="ActivationMessageText" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="Lizenz speichern"
+                            Click="SaveLicenseButton_Click"
+                            Margin="0,22,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

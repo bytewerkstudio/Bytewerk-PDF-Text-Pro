@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BytewerkPdfTextPro.Core\BytewerkPdfTextPro.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Bytewerk PDF Text Pro</AssemblyName>
+    <AssemblyVersion>1.1.2.0</AssemblyVersion>
+    <FileVersion>1.1.2.0</FileVersion>
+    <Version>1.1.2</Version>
+    <Authors>Bytewerk Studio</Authors>
+    <Company>Bytewerk Studio</Company>
+    <Product>Bytewerk PDF Text Pro</Product>
+    <Copyright>Copyright (c) Bytewerk Studio</Copyright>
+    <ApplicationIcon>Assets\BytewerkPdfTextPro.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="tessdata\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Assets\BytewerkPdfTextPro.ico" />
+    <Resource Include="Assets\BytewerkStudioLogo.png" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BytewerkPdfTextPro.Core/BytewerkPdfTextPro.Core.csproj" />
+    <Project Path="src/BytewerkPdfTextPro.Licensing/BytewerkPdfTextPro.Licensing.csproj" />
+    <Project Path="src/BytewerkPdfTextPro/BytewerkPdfTextPro.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BytewerkPdfTextPro.Tests/BytewerkPdfTextPro.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/BytewerkLicenseTool/BytewerkLicenseTool.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.tools/
+TestResults/
+*.user
+*.suo
+publish/
+installer/output/
+seller-keys/*.json
+tools/BytewerkLicenseTool/
+scripts/Generate-License.ps1
+scripts/Publish-LicenseTool.ps1
